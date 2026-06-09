@@ -1,0 +1,117 @@
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #0d1117;
+  font-family: Arial, sans-serif;
+}
+
+.grid-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 30px;
+}
+
+.grid-row {
+  display: flex;
+}
+
+.node {
+  width: 25px;
+  height: 25px;
+  border: 1px solid #1f2937;
+  transition: background-color 0.15s ease;
+}
+
+.node:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.node-start {
+  background-color: #22c55e;
+}
+
+.node-end {
+  background-color: #ef4444;
+}
+
+.node-wall {
+  background-color: #38bdf8;
+}
+
+.node-weight {
+
+  background-color: #7c3aed;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  color: white;
+
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.weight-text {
+
+  pointer-events: none;
+
+  user-select: none;
+}
+
+
+.node-visited {
+
+  background-color: #06b6d4;
+
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
+
+  animation:
+    visitedAnimation 0.3s ease;
+}
+
+.node-path {
+
+  background-color: #facc15;
+
+  animation:
+    pathAnimation 0.3s ease;
+}
+
+
+@keyframes visitedAnimation {
+
+  0% {
+    transform: scale(0.3);
+    opacity: 0.3;
+  }
+
+  50% {
+    transform: scale(1.2);
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+
+@keyframes pathAnimation {
+
+  0% {
+    transform: scale(0.6);
+  }
+
+  50% {
+    transform: scale(1.15);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
