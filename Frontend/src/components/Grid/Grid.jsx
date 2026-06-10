@@ -46,7 +46,9 @@ function Grid() {
   const [selectedAlgorithm,
     setSelectedAlgorithm] =
     useState("bfs");
-
+    
+    const [speed, setSpeed] =
+    useState("medium");
 
   useEffect(() => {
 
@@ -197,31 +199,35 @@ function Grid() {
 
       <ControlPanel
 
-        selectedAlgorithm={
-          selectedAlgorithm
-        }
+     selectedAlgorithm={
+     selectedAlgorithm
+    }
 
-        setSelectedAlgorithm={
-          setSelectedAlgorithm
-        }
+    setSelectedAlgorithm={
+    setSelectedAlgorithm
+    }
 
-        mode={mode}
+    mode={mode}
 
-        setMode={setMode}
+    setMode={setMode}
 
-        visualizeAlgorithm={
-          visualizeAlgorithm
-        }
+    speed={speed}
 
-        clearPath={
-          handleClearPath
-        }
+    setSpeed={setSpeed}
 
-        resetGrid={
-          handleResetGrid
-        }
+    visualizeAlgorithm={
+    visualizeAlgorithm
+   }
 
-      />
+    clearPath={
+    handleClearPath
+   }
+
+     resetGrid={
+    handleResetGrid
+   }
+
+       />
 
 
 

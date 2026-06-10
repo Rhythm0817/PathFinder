@@ -1,78 +1,45 @@
 from fastapi import FastAPI
-from starlette.middleware.cors import CORSMiddleware
-from pydantic import BaseModel
-from Algorithms.bfs import bfs
-from Algorithms.dfs import dfs
-from Algorithms.astar import astar
-from Algorithms.djikstra import dijkstra
+from fastapi.middleware.cors import CORSMiddleware
+
+from Routes.graph_routes import router
 
 
-
-app = FastAPI()
+app = FastAPI(
+    title="Graph Pathfinding API",
+    version="1.0.0"
+)
 
 
 app.add_middleware(
+
     CORSMiddleware,
+
     allow_origins=["*"],
+
     allow_credentials=True,
+
     allow_methods=["*"],
-    allow_headers=["*"],
+
+    allow_headers=["*"]
 )
 
-class GraphRequest(BaseModel):
-    grid: list
-    start: list
-    end: list
-
+app.include_router(
+    router,
+    prefix="/api"
+)
 
 @app.get("/")
 def home():
+
     return {
-        "message": "Graph Visualizer Backend Running"
+        "message":
+        "Graph Pathfinding Backend Running"
     }
 
-@app.post("/bfs")
-def run_bfs(data: GraphRequest):
 
-    result = bfs(
-        data.grid,
-        data.start,
-        data.end
-    )
+@app.get("/health")
+def health_check():
 
-    return result
-
-
-@app.post("/dfs")
-def run_dfs(data: GraphRequest):
-
-    result = dfs(
-        data.grid,
-        data.start,
-        data.end
-    )
-
-    return result
-
-@app.post("/dijkstra")
-def run_dijkstra(data: GraphRequest):
-
-    result = dijkstra(
-        data.grid,
-        data.start,
-        data.end
-    )
-
-    return result
-
-@app.post("/astar")
-def run_astar(data: GraphRequest):
-
-    result = astar(
-        data.grid,
-        data.start,
-        data.end
-    )
-
-    return result
-
+    return {
+        "status": "healthy"
+    }

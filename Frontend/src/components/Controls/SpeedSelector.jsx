@@ -1,16 +1,50 @@
-import React from 'react'
+function SpeedSelector({
 
-const SpeedSelector = ({ value = 'normal', onChange = () => {} }) => {
+  speed,
+
+  setSpeed
+
+}) {
+
   return (
-    <label className="pf-speed">
-      Speed:
-      <select value={value} onChange={(e) => onChange(e.target.value)}>
-        <option value="slow">Slow</option>
-        <option value="normal">Normal</option>
-        <option value="fast">Fast</option>
+
+    <div className="control-group">
+
+      <label>
+
+        Animation Speed
+
+      </label>
+
+      <select
+
+        value={speed}
+
+        onChange={(event) =>
+          setSpeed(
+            event.target.value
+          )
+        }
+
+      >
+
+        <option value="slow">
+          Slow
+        </option>
+
+        <option value="medium">
+          Medium
+        </option>
+
+        <option value="fast">
+          Fast
+        </option>
+
       </select>
-    </label>
-  )
+
+    </div>
+
+  );
 }
 
-export default SpeedSelector
+export default SpeedSelector;

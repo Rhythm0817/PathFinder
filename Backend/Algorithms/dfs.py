@@ -1,42 +1,20 @@
-def get_neighbors(node, grid):
+from Algorithms.helper import (
+    get_neighbors,
+    reconstruct_path,
+    reset_grid_state,
+    get_node
+)
 
-    neighbors = []
-
-    row = node["row"]
-    col = node["col"]
-
-    rows = len(grid)
-    cols = len(grid[0])
-
-    # UP
-    if row > 0:
-        neighbors.append(grid[row - 1][col])
-
-    # DOWN
-    if row < rows - 1:
-        neighbors.append(grid[row + 1][col])
-
-    # LEFT
-    if col > 0:
-        neighbors.append(grid[row][col - 1])
-
-    # RIGHT
-    if col < cols - 1:
-        neighbors.append(grid[row][col + 1])
-
-    return [
-        neighbor
-        for neighbor in neighbors
-        if not neighbor["isWall"]
-    ]
 
 def dfs(grid, start, end):
 
+    reset_grid_state(grid)
+
     visited_nodes = []
 
-    start_node = grid[start[0]][start[1]]
-    end_node = grid[end[0]][end[1]]
-
+    start_node = get_node(grid, start)
+    end_node = get_node(grid, end)
+    
     found = depth_first_search(
         start_node,
         end_node,
@@ -101,29 +79,4 @@ def depth_first_search(
 
     return False
 
-def reconstruct_path(grid, end):
-
-    path = []
-
-    row, col = end
-
-    current_node = grid[row][col]
-
-    while current_node:
-
-        path.insert(0, [
-            current_node["row"],
-            current_node["col"]
-        ])
-
-        previous = current_node["previousNode"]
-
-        if previous is None:
-            break
-
-        prev_row, prev_col = previous
-
-        current_node = grid[prev_row][prev_col]
-
-    return path
 
