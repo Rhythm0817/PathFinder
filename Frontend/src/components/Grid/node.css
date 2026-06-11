@@ -1,0 +1,140 @@
+/* ==========================================
+   BASE NODE
+========================================== */
+
+.node {
+
+  width: 25px;
+
+  height: 25px;
+
+  border: 1px solid #d1d5db;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  box-sizing: border-box;
+
+  user-select: none;
+
+  transition: background-color 0.2s ease;
+}
+
+
+/* ==========================================
+   START NODE
+========================================== */
+
+.node-start {
+
+  background-color: #22c55e;
+}
+
+
+/* ==========================================
+   END NODE
+========================================== */
+
+.node-end {
+
+  background-color: #ef4444;
+}
+
+
+/* ==========================================
+   WALL NODE
+========================================== */
+
+.node-wall {
+
+  background-color: #1f2937;
+}
+
+
+/* ==========================================
+   WEIGHTED NODE
+========================================== */
+
+.node-weight {
+
+  background-color: #a855f7;
+
+  color: white;
+
+  font-weight: bold;
+}
+
+
+/* ==========================================
+   VISITED NODE
+========================================== */
+
+.node-visited {
+
+  background-color: #60a5fa;
+
+  animation: visitedAnimation 0.25s ease;
+}
+
+
+/* ==========================================
+   SHORTEST PATH NODE
+========================================== */
+
+.node-shortest-path {
+
+  background-color: #facc15;
+
+  animation: pathAnimation 0.25s ease;
+}
+
+
+/* ==========================================
+   WEIGHT TEXT
+========================================== */
+
+.weight-text {
+
+  font-size: 12px;
+
+  font-weight: bold;
+
+  color: white;
+}
+
+
+/* ==========================================
+   ANIMATIONS
+========================================== */
+
+@keyframes visitedAnimation {
+
+  0% {
+
+    transform: scale(0.6);
+  }
+
+  100% {
+
+    transform: scale(1);
+  }
+
+}
+
+
+@keyframes pathAnimation {
+
+  0% {
+
+    transform: scale(0.8);
+  }
+
+  100% {
+
+    transform: scale(1);
+  }
+
+}

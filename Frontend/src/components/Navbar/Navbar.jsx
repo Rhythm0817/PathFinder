@@ -1,14 +1,41 @@
-import React from 'react'
-import './Navbar.css'
+import { Link } from "react-router-dom";
 
-const Navbar = ({ title = 'PathFinder' }) => {
+import "./Navbar.css";
+
+function Navbar() {
+
   return (
-    <header className="pf-navbar">
-      <div className="pf-navbar-inner">
-        <h1 className="pf-title">{title}</h1>
+
+    <nav className="navbar">
+
+      <div className="navbar-logo">
+
+        Graph Visualizer
+
       </div>
-    </header>
-  )
+
+      <div className="navbar-links">
+
+        <Link
+          to="/"
+          className="nav-link"
+        >
+          Home
+        </Link>
+
+        <Link
+          to="/about"
+          className="nav-link"
+        >
+          About
+        </Link>
+
+      </div>
+
+    </nav>
+
+  );
+
 }
 
-export default Navbar
+export default Navbar;

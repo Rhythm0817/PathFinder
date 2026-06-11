@@ -3,7 +3,7 @@ from fastapi import HTTPException
 
 from pydantic import BaseModel
 
-from Services.graph_services import (
+from Services.graph_service import (
     execute_algorithm
 )
 

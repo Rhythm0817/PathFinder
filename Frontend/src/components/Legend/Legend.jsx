@@ -1,25 +1,84 @@
-import React from 'react'
-import './Legend.css'
+import "./Legend.css";
 
-const Legend = () => {
+function Legend() {
+
   const items = [
-    ['Start', 'start'],
-    ['Finish', 'finish'],
-    ['Wall', 'wall'],
-    ['Visited', 'visited'],
-    ['Path', 'path'],
-  ]
+
+    {
+      label: "Start Node",
+      className: "node-start"
+    },
+
+    {
+      label: "End Node",
+      className: "node-end"
+    },
+
+    {
+      label: "Wall",
+      className: "node-wall"
+    },
+
+    {
+      label: "Weight",
+      className: "node-weight"
+    },
+
+    {
+      label: "Visited",
+      className: "node-visited"
+    },
+
+    {
+      label: "Shortest Path",
+      className: "node-shortest-path"
+    }
+
+  ];
 
   return (
-    <div className="pf-legend">
-      {items.map(([label, cls]) => (
-        <div key={cls} className="pf-legend-item">
-          <span className={`pf-legend-swatch ${cls}`} />
-          <span className="pf-legend-label">{label}</span>
-        </div>
-      ))}
+
+    <div className="legend">
+
+      <h3>
+        Legend
+      </h3>
+
+      {
+
+        items.map((item) => (
+
+          <div
+
+            key={item.label}
+
+            className="legend-item"
+
+          >
+
+            <div
+
+              className={`
+                legend-color
+                ${item.className}
+              `}
+
+            />
+
+            <span>
+              {item.label}
+            </span>
+
+          </div>
+
+        ))
+
+      }
+
     </div>
-  )
+
+  );
+
 }
 
-export default Legend
+export default Legend;

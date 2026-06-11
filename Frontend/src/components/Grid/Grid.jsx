@@ -1,14 +1,16 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useImperativeHandle, forwardRef } from "react";
 import Node from "./Node";
-import "../Controls/Controls.css";
 import "./Grid.css";
-import ControlPanel from "../Controls/ControlPanel";
 
 import {
   createGrid,
   toggleWall,
   toggleWeight,
-  resetGrid
+  resetGrid,
+  START_NODE_ROW,
+  START_NODE_COL,
+  END_NODE_ROW,
+  END_NODE_COL
 } from "../../utils/gridUtils";
 
 import {
@@ -33,28 +35,32 @@ import {
 
 
 
-function Grid() {
-
-  const [grid, setGrid] = useState([]);
+const Grid = forwardRef(function Grid({
+  grid,
+  setGrid,
+  mode,
+  selectedAlgorithm
+}, ref) {
 
   const [mousePressed, setMousePressed] =
     useState(false);
 
-  const [mode, setMode] =
-    useState("wall");
-
-  const [selectedAlgorithm,
-    setSelectedAlgorithm] =
-    useState("bfs");
-    
-    const [speed, setSpeed] =
-    useState("medium");
-
   useEffect(() => {
 
-    setGrid(createGrid());
+    if (grid.length === 0) {
+      setGrid(createGrid());
+    }
 
   }, []);
+
+  useImperativeHandle(ref, () => ({
+    visualize: async () => {
+      await visualizeAlgorithm(
+        [START_NODE_ROW, START_NODE_COL],
+        [END_NODE_ROW, END_NODE_COL]
+      );
+    }
+  }));
 
 
 
@@ -109,15 +115,11 @@ function Grid() {
   }
 
 
-  async function visualizeAlgorithm() {
+  async function visualizeAlgorithm(start, end) {
 
     clearTraversal();
 
-    const start = [10, 5];
-    const end = [10, 30];
-
     let result;
-
 
     // BFS
     if (selectedAlgorithm === "bfs") {
@@ -129,7 +131,6 @@ function Grid() {
       );
     }
 
-
     // DFS
     else if (selectedAlgorithm === "dfs") {
 
@@ -139,7 +140,6 @@ function Grid() {
         end
       );
     }
-
 
     // DIJKSTRA
     else if (
@@ -153,7 +153,6 @@ function Grid() {
       );
     }
 
-
     // A*
     else if (
       selectedAlgorithm === "astar"
@@ -166,118 +165,65 @@ function Grid() {
       );
     }
 
-
-    animateTraversal(
-      result.visitedNodes,
-      result.shortestPath,
-      animatePath
-    );
+    if (result) {
+      animateTraversal(
+        result.visitedNodes,
+        result.shortestPath,
+        animatePath
+      );
+    }
   }
-
-
-  function handleClearPath() {
-
-    clearTraversal();
-  }
-
-
-  function handleResetGrid() {
-
-    clearTraversal();
-
-    setGrid(
-      resetEntireGrid(grid)
-    );
-  }
-
 
 
   return (
 
-    <div>
+    <div className="grid-container">
 
+      {
+        grid.map((row, rowIndex) => (
 
-      <ControlPanel
+          <div
+            key={rowIndex}
+            className="grid-row"
+          >
 
-     selectedAlgorithm={
-     selectedAlgorithm
-    }
+            {
+              row.map((node, nodeIndex) => (
 
-    setSelectedAlgorithm={
-    setSelectedAlgorithm
-    }
+                <Node
 
-    mode={mode}
+                  key={nodeIndex}
 
-    setMode={setMode}
+                  node={node}
 
-    speed={speed}
+                  onMouseDown={
+                    handleMouseDown
+                  }
 
-    setSpeed={setSpeed}
+                  onMouseEnter={
+                    handleMouseEnter
+                  }
 
-    visualizeAlgorithm={
-    visualizeAlgorithm
-   }
+                  onMouseUp={
+                    handleMouseUp
+                  }
 
-    clearPath={
-    handleClearPath
-   }
+                />
 
-     resetGrid={
-    handleResetGrid
-   }
+              ))
+            }
 
-       />
+          </div>
 
-
-
-      <div className="grid-container">
-
-        {
-          grid.map((row, rowIndex) => (
-
-            <div
-              key={rowIndex}
-              className="grid-row"
-            >
-
-              {
-                row.map((node, nodeIndex) => (
-
-                  <Node
-
-                    key={nodeIndex}
-
-                    node={node}
-
-                    onMouseDown={
-                      handleMouseDown
-                    }
-
-                    onMouseEnter={
-                      handleMouseEnter
-                    }
-
-                    onMouseUp={
-                      handleMouseUp
-                    }
-
-                  />
-
-                ))
-              }
-
-            </div>
-
-          ))
-        }
-
-      </div>
+        ))
+      }
 
     </div>
-  );
-}
 
+  );
+});
+
+Grid.displayName = "Grid";
 
 export default Grid;
 

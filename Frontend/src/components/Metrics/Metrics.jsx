@@ -1,13 +1,73 @@
-import React from 'react'
-import './Metrics.css'
+import "./Metrics.css";
 
-const Metrics = ({ nodesVisited = 0, pathLength = 0 }) => {
+function Metrics({
+
+  algorithm,
+
+  visitedNodes,
+
+  pathLength,
+
+  totalCost
+
+}) {
+
   return (
-    <div className="pf-metrics">
-      <div className="pf-metric">Nodes visited: <strong>{nodesVisited}</strong></div>
-      <div className="pf-metric">Path length: <strong>{pathLength}</strong></div>
+
+    <div className="metrics">
+
+      <h3>
+        Metrics
+      </h3>
+
+      <p>
+
+        <strong>
+          Algorithm:
+        </strong>
+
+        {" "}
+        {algorithm}
+
+      </p>
+
+      <p>
+
+        <strong>
+          Visited Nodes:
+        </strong>
+
+        {" "}
+        {visitedNodes}
+
+      </p>
+
+      <p>
+
+        <strong>
+          Path Length:
+        </strong>
+
+        {" "}
+        {pathLength}
+
+      </p>
+
+      <p>
+
+        <strong>
+          Total Cost:
+        </strong>
+
+        {" "}
+        {totalCost}
+
+      </p>
+
     </div>
-  )
+
+  );
+
 }
 
-export default Metrics
+export default Metrics;

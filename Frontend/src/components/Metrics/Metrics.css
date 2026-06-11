@@ -1,2 +1,22 @@
-.pf-metrics { display:flex; gap:12px; align-items:center }
-.pf-metric { font-size:0.9rem }
+.metrics {
+
+  padding: 12px;
+
+  border: 1px solid #d1d5db;
+
+  border-radius: 8px;
+
+  margin: 10px;
+
+  min-width: 220px;
+}
+
+.metrics h3 {
+
+  margin-bottom: 10px;
+}
+
+.metrics p {
+
+  margin: 6px 0;
+}

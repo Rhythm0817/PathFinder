@@ -1,24 +1,67 @@
-export function animatePath(shortestPath) {
+import { getSpeedDelay }
+  from "../utils/animationUtils";
 
-  for (let i = 0; i < shortestPath.length; i++) {
+export function animatePath(
+
+  shortestPath,
+
+  speed = "medium"
+
+) {
+
+  const delay =
+    getSpeedDelay(speed);
+
+  for (
+
+    let i = 0;
+
+    i < shortestPath.length;
+
+    i++
+
+  ) {
 
     setTimeout(() => {
 
-      const [row, col] = shortestPath[i];
+      const [
 
-      const node = document.getElementById(
-        `node-${row}-${col}`
-      );
+        row,
+
+        col
+
+      ] = shortestPath[i];
+
+      const nodeElement =
+        document.getElementById(
+          `node-${row}-${col}`
+        );
 
       if (
-        node &&
-        !node.classList.contains("node-start") &&
-        !node.classList.contains("node-end")
+
+        nodeElement &&
+
+        !nodeElement.classList.contains(
+          "node-start"
+        ) &&
+
+        !nodeElement.classList.contains(
+          "node-end"
+        )
+
       ) {
-        node.classList.add("node-path");
+
+        nodeElement.classList.remove(
+          "node-visited"
+        );
+
+        nodeElement.classList.add(
+          "node-shortest-path"
+        );
       }
 
-    }, 40 * i);
-  }
-}
+    }, delay * i);
 
+  }
+
+}

@@ -84,10 +84,11 @@ def reconstruct_path(grid, end):
 
     return path
 
+
+def manhattan_distance(node, end_node):
+    """Compute Manhattan distance between two nodes (row/col dicts)."""
     return (
-        abs(node["row"] - end_node["row"])
-        +
-        abs(node["col"] - end_node["col"])
+        abs(node["row"] - end_node["row"]) + abs(node["col"] - end_node["col"]) 
     )
 
 

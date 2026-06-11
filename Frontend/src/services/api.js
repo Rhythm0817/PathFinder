@@ -1,106 +1,74 @@
-const BASE_URL = "http://127.0.0.1:8000";
+const BASE_URL =
+  "http://localhost:8000/api";
 
+
+export async function runAlgorithm(
+
+  algorithm,
+
+  grid,
+
+  start,
+
+  end
+
+) {
+
+  const response = await fetch(
+
+    `${BASE_URL}/visualize`,
+
+    {
+
+      method: "POST",
+
+      headers: {
+
+        "Content-Type":
+          "application/json"
+
+      },
+
+      body: JSON.stringify({
+
+        algorithm,
+
+        grid,
+
+        start,
+
+        end
+
+      })
+
+    }
+
+  );
+
+  if (!response.ok) {
+
+    throw new Error(
+      "Failed to run algorithm."
+    );
+
+  }
+
+  return await response.json();
+
+}
 
 export async function runBFS(grid, start, end) {
-
-  const response = await fetch(`${BASE_URL}/bfs`, {
-    method: "POST",
-
-    headers: {
-      "Content-Type": "application/json"
-    },
-
-    body: JSON.stringify({
-      grid,
-      start,
-      end
-    })
-  });
-
-  const data = await response.json();
-
-  return data;
+  return runAlgorithm("bfs", grid, start, end);
 }
-
 
 export async function runDFS(grid, start, end) {
-
-  const response = await fetch(
-    `${BASE_URL}/dfs`,
-    {
-      method: "POST",
-
-      headers: {
-        "Content-Type": "application/json"
-      },
-
-      body: JSON.stringify({
-        grid,
-        start,
-        end
-      })
-    }
-  );
-
-  const data = await response.json();
-
-  return data;
+  return runAlgorithm("dfs", grid, start, end);
 }
 
-export async function runDijkstra(
-  grid,
-  start,
-  end
-) {
-
-  const response = await fetch(
-    `${BASE_URL}/dijkstra`,
-    {
-      method: "POST",
-
-      headers: {
-        "Content-Type": "application/json"
-      },
-
-      body: JSON.stringify({
-        grid,
-        start,
-        end
-      })
-    }
-  );
-
-  const data = await response.json();
-
-  return data;
+export async function runDijkstra(grid, start, end) {
+  return runAlgorithm("dijkstra", grid, start, end);
 }
 
-export async function runAStar(
-  grid,
-  start,
-  end
-) {
-
-  const response = await fetch(
-    `${BASE_URL}/astar`,
-    {
-      method: "POST",
-
-      headers: {
-        "Content-Type": "application/json"
-      },
-
-      body: JSON.stringify({
-        grid,
-        start,
-        end
-      })
-    }
-  );
-
-  const data = await response.json();
-
-  return data;
+export async function runAStar(grid, start, end) {
+  return runAlgorithm("astar", grid, start, end);
 }
-
-

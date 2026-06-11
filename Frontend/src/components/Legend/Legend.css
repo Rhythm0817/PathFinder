@@ -1,9 +1,35 @@
-.pf-legend { display: flex; gap: 12px; align-items: center }
-.pf-legend-item { display:flex; gap:6px; align-items:center }
-.pf-legend-swatch { width:16px; height:16px; display:inline-block; border:1px solid #e5e7eb }
-.pf-legend-swatch.start { background:#10b981 }
-.pf-legend-swatch.finish { background:#ef4444 }
-.pf-legend-swatch.wall { background:#374151 }
-.pf-legend-swatch.visited { background:#60a5fa }
-.pf-legend-swatch.path { background:#f59e0b }
-.pf-legend-label { font-size:0.85rem }
+.legend {
+
+  padding: 12px;
+
+  border: 1px solid #d1d5db;
+
+  border-radius: 8px;
+
+  margin: 10px;
+}
+
+.legend h3 {
+
+  margin-bottom: 10px;
+}
+
+.legend-item {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  margin-bottom: 8px;
+}
+
+.legend-color {
+
+  width: 20px;
+
+  height: 20px;
+
+  border: 1px solid #ccc;
+}
