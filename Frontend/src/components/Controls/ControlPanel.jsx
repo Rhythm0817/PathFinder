@@ -7,8 +7,14 @@ function ControlPanel({
   selectedAlgorithm,
   setSelectedAlgorithm,
 
+  speed,
+  setSpeed,
+
   mode,
   setMode,
+
+  weightValue,
+  setWeightValue,
 
   visualizeAlgorithm,
 
@@ -65,6 +71,11 @@ function ControlPanel({
       </div>
 
 
+      <SpeedSelector
+        speed={speed}
+        setSpeed={setSpeed}
+      />
+
 
       {/* =========================
           INTERACTION MODE
@@ -94,7 +105,43 @@ function ControlPanel({
             Add Weight
           </option>
 
+          <option value="start">
+            Move Start
+          </option>
+
+          <option value="end">
+            Move End
+          </option>
+
         </select>
+
+      </div>
+
+
+      <div className="control-group weight-control">
+
+        <label htmlFor="weight-value">
+          Weight
+        </label>
+
+        <input
+          id="weight-value"
+          type="number"
+          min="2"
+          max="25"
+          value={weightValue}
+          onChange={(e) =>
+            setWeightValue(
+              Math.min(
+                25,
+                Math.max(
+                  2,
+                  Number(e.target.value) || 2
+                )
+              )
+            )
+          }
+        />
 
       </div>
 

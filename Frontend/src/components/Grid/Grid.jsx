@@ -6,16 +6,13 @@ import {
   createGrid,
   toggleWall,
   toggleWeight,
-  resetGrid,
-  START_NODE_ROW,
-  START_NODE_COL,
-  END_NODE_ROW,
-  END_NODE_COL
+  moveSpecialNode,
+  getStartNode,
+  getEndNode
 } from "../../utils/gridUtils";
 
 import {
-  clearTraversal,
-  resetEntireGrid
+  clearTraversal
 } from "../../utils/resetUtils";
 
 import {
@@ -39,7 +36,10 @@ const Grid = forwardRef(function Grid({
   grid,
   setGrid,
   mode,
-  selectedAlgorithm
+  weightValue,
+  selectedAlgorithm,
+  speed,
+  setMetrics
 }, ref) {
 
   const [mousePressed, setMousePressed] =
@@ -51,13 +51,20 @@ const Grid = forwardRef(function Grid({
       setGrid(createGrid());
     }
 
-  }, []);
+  }, [grid.length, setGrid]);
 
   useImperativeHandle(ref, () => ({
     visualize: async () => {
+      const startNode = getStartNode(grid);
+      const endNode = getEndNode(grid);
+
+      if (!startNode || !endNode) {
+        return;
+      }
+
       await visualizeAlgorithm(
-        [START_NODE_ROW, START_NODE_COL],
-        [END_NODE_ROW, END_NODE_COL]
+        [startNode.row, startNode.col],
+        [endNode.row, endNode.col]
       );
     }
   }));
@@ -66,27 +73,54 @@ const Grid = forwardRef(function Grid({
 
   function updateNode(row, col) {
 
-    let newGrid;
+    setGrid(currentGrid => {
+      let newGrid;
 
-    if (mode === "wall") {
+      if (mode === "wall") {
 
-      newGrid = toggleWall(
-        grid,
-        row,
-        col
-      );
-    }
+        newGrid = toggleWall(
+          currentGrid,
+          row,
+          col
+        );
+      }
 
-    else if (mode === "weight") {
+      else if (mode === "weight") {
 
-      newGrid = toggleWeight(
-        grid,
-        row,
-        col
-      );
-    }
+        newGrid = toggleWeight(
+          currentGrid,
+          row,
+          col,
+          weightValue
+        );
+      }
 
-    setGrid(newGrid);
+      else if (mode === "start") {
+
+        newGrid = moveSpecialNode(
+          currentGrid,
+          row,
+          col,
+          "start"
+        );
+      }
+
+      else if (mode === "end") {
+
+        newGrid = moveSpecialNode(
+          currentGrid,
+          row,
+          col,
+          "end"
+        );
+      }
+
+      else {
+        newGrid = currentGrid;
+      }
+
+      return newGrid;
+    });
   }
 
 
@@ -121,56 +155,70 @@ const Grid = forwardRef(function Grid({
 
     let result;
 
-    // BFS
-    if (selectedAlgorithm === "bfs") {
+    try {
+      // BFS
+      if (selectedAlgorithm === "bfs") {
 
-      result = await runBFS(
-        grid,
-        start,
-        end
-      );
-    }
+        result = await runBFS(
+          grid,
+          start,
+          end
+        );
+      }
 
-    // DFS
-    else if (selectedAlgorithm === "dfs") {
+      // DFS
+      else if (selectedAlgorithm === "dfs") {
 
-      result = await runDFS(
-        grid,
-        start,
-        end
-      );
-    }
+        result = await runDFS(
+          grid,
+          start,
+          end
+        );
+      }
 
-    // DIJKSTRA
-    else if (
-      selectedAlgorithm === "dijkstra"
-    ) {
+      // DIJKSTRA
+      else if (
+        selectedAlgorithm === "dijkstra"
+      ) {
 
-      result = await runDijkstra(
-        grid,
-        start,
-        end
-      );
-    }
+        result = await runDijkstra(
+          grid,
+          start,
+          end
+        );
+      }
 
-    // A*
-    else if (
-      selectedAlgorithm === "astar"
-    ) {
+      // A*
+      else if (
+        selectedAlgorithm === "astar"
+      ) {
 
-      result = await runAStar(
-        grid,
-        start,
-        end
-      );
-    }
+        result = await runAStar(
+          grid,
+          start,
+          end
+        );
+      }
 
-    if (result) {
-      animateTraversal(
-        result.visitedNodes,
-        result.shortestPath,
-        animatePath
-      );
+      if (result && result.visitedNodes && result.shortestPath) {
+        setMetrics({
+          visitedNodes: result.visitedNodes?.length ?? 0,
+          pathLength: result.shortestPath?.length ?? 0,
+          totalCost: result.totalCost ?? result.shortestPath?.length ?? 0
+        });
+
+        animateTraversal(
+          result.visitedNodes,
+          result.shortestPath,
+          animatePath,
+          speed
+        );
+      } else {
+        console.warn("Algorithm returned incomplete result:", result);
+      }
+    } catch (error) {
+      console.error("Visualization error:", error);
+      alert("Error visualizing algorithm. Check console for details.");
     }
   }
 
@@ -207,6 +255,8 @@ const Grid = forwardRef(function Grid({
                   onMouseUp={
                     handleMouseUp
                   }
+
+                  mode={mode}
 
                 />
 

@@ -4,7 +4,7 @@ export function clearTraversal() {
     document.querySelectorAll(".node-visited");
 
   const pathNodes =
-    document.querySelectorAll(".node-path");
+    document.querySelectorAll(".node-shortest-path");
 
 
   // Remove visited animation
@@ -15,7 +15,7 @@ export function clearTraversal() {
 
   // Remove shortest path animation
   pathNodes.forEach(node => {
-    node.classList.remove("node-path");
+    node.classList.remove("node-shortest-path");
   });
 }
 

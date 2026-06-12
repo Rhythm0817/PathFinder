@@ -4,7 +4,8 @@ function Node({
   node,
   onMouseDown,
   onMouseEnter,
-  onMouseUp
+  onMouseUp,
+  mode
 }) {
 
   const {
@@ -42,12 +43,34 @@ function Node({
     extraClass = "node-weight";
   }
 
+  const weightedStyle =
+    weight > 1 &&
+    !isStart &&
+    !isEnd &&
+    !isWall
+      ? {
+          backgroundColor: `hsl(${270 - Math.min(weight, 25) * 3}, 72%, ${Math.max(32, 64 - weight)}%)`
+        }
+      : undefined;
+
 
   return (
     <div
       id={`node-${row}-${col}`}
 
-      className={`node ${extraClass}`}
+      className={`node ${extraClass} node-mode-${mode}`}
+
+      style={weightedStyle}
+
+      title={
+        isStart
+          ? "Start node"
+          : isEnd
+            ? "End node"
+            : weight > 1
+              ? `Weight ${weight}`
+              : ""
+      }
 
       onMouseDown={() =>
         onMouseDown(row, col)

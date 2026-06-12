@@ -37,7 +37,8 @@
 }
 
 
-.control-group select {
+.control-group select,
+.control-group input {
 
   background-color: #1f2937;
 
@@ -52,6 +53,18 @@
   outline: none;
 
   cursor: pointer;
+}
+
+.control-group input {
+
+  width: 84px;
+
+  cursor: text;
+}
+
+.weight-control {
+
+  min-width: 84px;
 }
 
 

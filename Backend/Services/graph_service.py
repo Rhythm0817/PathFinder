@@ -27,11 +27,11 @@ def execute_algorithm(
     end
 ):
     validate_request(
-    algorithm,
-    grid,
-    start,
-    end
-)
+        algorithm,
+        grid,
+        start,
+        end
+    )
     algorithm = algorithm.lower()
 
 

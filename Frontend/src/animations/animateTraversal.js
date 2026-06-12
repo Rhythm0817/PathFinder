@@ -16,6 +16,16 @@ export function animateTraversal(
   const delay =
     getSpeedDelay(speed);
 
+  if (!visitedNodes || visitedNodes.length === 0) {
+    // If no visited nodes, just animate the path
+    if (shortestPath && shortestPath.length > 0) {
+      animatePath(shortestPath, speed);
+    }
+    return;
+  }
+
+  const lastVisitedIndex = visitedNodes.length - 1;
+
   for (
 
     let i = 0;
@@ -25,20 +35,6 @@ export function animateTraversal(
     i++
 
   ) {
-
-    if (i === visitedNodes.length - 1) {
-
-      setTimeout(() => {
-
-        animatePath(
-          shortestPath,
-          speed
-        );
-
-      }, delay * i);
-
-      return;
-    }
 
     setTimeout(() => {
 
@@ -72,6 +68,13 @@ export function animateTraversal(
         nodeElement.classList.add(
           "node-visited"
         );
+      }
+
+      // After all visited nodes are animated, animate the path
+      if (i === lastVisitedIndex) {
+        setTimeout(() => {
+          animatePath(shortestPath, speed);
+        }, delay);
       }
 
     }, delay * i);

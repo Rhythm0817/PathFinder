@@ -12,6 +12,11 @@ export function animatePath(
   const delay =
     getSpeedDelay(speed);
 
+  if (!shortestPath || shortestPath.length === 0) {
+    console.log("No path found");
+    return;
+  }
+
   for (
 
     let i = 0;

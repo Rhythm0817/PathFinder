@@ -20,11 +20,12 @@ import {
 } from "react-router-dom";
 
 import {
-  clearVisited,
   clearPath,
   createGrid
 } from "./utils/gridUtils";
 
+
+import { clearTraversal } from "./utils/resetUtils";
 
 function App() {
 
@@ -49,7 +50,11 @@ function App() {
 
     mode,
 
-    setMode
+    setMode,
+
+    weightValue,
+
+    setWeightValue
 
   } = useControls();
 
@@ -72,14 +77,14 @@ function App() {
 
 
   function handleClearPath() {
-
+    clearTraversal();
     setGrid(clearPath(grid));
 
   }
 
 
   function handleResetGrid() {
-
+    clearTraversal();
     setGrid(createGrid());
 
   }
@@ -121,6 +126,14 @@ function App() {
 
               setMode={setMode}
 
+              weightValue={
+                weightValue
+              }
+
+              setWeightValue={
+                setWeightValue
+              }
+
               clearPath={
                 handleClearPath
               }
@@ -131,6 +144,10 @@ function App() {
 
               metrics={
                 metrics
+              }
+
+              setMetrics={
+                setMetrics
               }
 
             />

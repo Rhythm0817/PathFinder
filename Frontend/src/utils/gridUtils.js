@@ -32,10 +32,11 @@ export function createNode(row, col) {
 export function toggleWeight(
   grid,
   row,
-  col
+  col,
+  weightValue = 5
 ) {
 
-  const newGrid = [...grid];
+  const newGrid = grid.map(currentRow => [...currentRow]);
 
   const node = newGrid[row][col];
 
@@ -43,13 +44,16 @@ export function toggleWeight(
     return newGrid;
   }
 
+  const nextWeight =
+    node.weight === weightValue
+      ? 1
+      : weightValue;
+
   const updatedNode = {
     ...node,
+    isWall: false,
 
-    weight:
-      node.weight === 1
-        ? 5
-        : 1
+    weight: nextWeight
   };
 
   newGrid[row][col] = updatedNode;
@@ -59,13 +63,80 @@ export function toggleWeight(
 
 
 
-export function createGrid() {
+export function moveSpecialNode(
+  grid,
+  row,
+  col,
+  nodeType
+) {
+
+  const isMovingStart =
+    nodeType === "start";
+
+  const isMovingEnd =
+    nodeType === "end";
+
+  if (!isMovingStart && !isMovingEnd) {
+    return grid;
+  }
+
+  const targetNode = grid[row][col];
+
+  if (
+    (isMovingStart && targetNode.isEnd) ||
+    (isMovingEnd && targetNode.isStart)
+  ) {
+    return grid;
+  }
+
+  return grid.map(currentRow =>
+    currentRow.map(node => {
+      const isTarget =
+        node.row === row &&
+        node.col === col;
+
+      if (isTarget) {
+        return {
+          ...node,
+          isStart: isMovingStart,
+          isEnd: isMovingEnd,
+          isWall: false,
+          isVisited: false,
+          isPath: false,
+          weight: 1,
+          distance: Infinity,
+          previousNode: null
+        };
+      }
+
+      if (isMovingStart && node.isStart) {
+        return {
+          ...node,
+          isStart: false
+        };
+      }
+
+      if (isMovingEnd && node.isEnd) {
+        return {
+          ...node,
+          isEnd: false
+        };
+      }
+
+      return node;
+    })
+  );
+}
+
+
+
+export function createGrid(rows = ROWS, cols = COLS) {
   const grid = [];
 
-  for (let row = 0; row < ROWS; row++) {
+  for (let row = 0; row < rows; row++) {
     const currentRow = [];
 
-    for (let col = 0; col < COLS; col++) {
+    for (let col = 0; col < cols; col++) {
       currentRow.push(createNode(row, col));
     }
 
@@ -77,7 +148,7 @@ export function createGrid() {
 
 
 export function toggleWall(grid, row, col) {
-  const newGrid = [...grid];
+  const newGrid = grid.map(currentRow => [...currentRow]);
 
   const node = newGrid[row][col];
 
@@ -88,7 +159,8 @@ export function toggleWall(grid, row, col) {
 
   const updatedNode = {
     ...node,
-    isWall: !node.isWall
+    isWall: !node.isWall,
+    weight: 1
   };
 
   newGrid[row][col] = updatedNode;
@@ -148,7 +220,10 @@ export function clearPath(grid) {
   return grid.map(row =>
     row.map(node => ({
       ...node,
-      isPath: false
+      isPath: false,
+      isVisited: false,
+      distance: Infinity,
+      previousNode: null
     }))
   );
 }

@@ -5,7 +5,8 @@ from Algorithms.helper import (
     reconstruct_path,
     reset_grid_state,
     get_node,
-    manhattan_distance
+    manhattan_distance,
+    calculate_path_cost
 )
 
 
@@ -120,7 +121,10 @@ def astar(grid, start, end):
     return {
         "visitedNodes": visited_nodes,
         "shortestPath": shortest_path,
-        "totalCost": end_node["distance"]
+        "totalCost": calculate_path_cost(
+            grid,
+            shortest_path
+        )
     }
 
 

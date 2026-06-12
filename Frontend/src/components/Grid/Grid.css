@@ -21,6 +21,12 @@ body {
   height: 25px;
   border: 1px solid #1f2937;
   transition: background-color 0.15s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  user-select: none;
+  cursor: crosshair;
 }
 
 .node:hover {
@@ -29,19 +35,22 @@ body {
 
 .node-start {
   background-color: #22c55e;
+  cursor: grab;
 }
 
 .node-end {
   background-color: #ef4444;
+  cursor: grab;
 }
 
 .node-wall {
-  background-color: #38bdf8;
+  background-color: #ffffff;
+  border: 2px solid #9ca3af;
 }
 
 .node-weight {
 
-  background-color: #7c3aed;
+  background-color: #8b5cf6;
 
   display: flex;
   justify-content: center;
@@ -51,6 +60,15 @@ body {
 
   font-size: 12px;
   font-weight: bold;
+}
+
+.node-mode-start,
+.node-mode-end {
+  cursor: grab;
+}
+
+.node-mode-weight {
+  cursor: cell;
 }
 
 .weight-text {
@@ -73,7 +91,7 @@ body {
     visitedAnimation 0.3s ease;
 }
 
-.node-path {
+.node-shortest-path {
 
   background-color: #facc15;
 

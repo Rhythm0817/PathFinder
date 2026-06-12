@@ -20,7 +20,7 @@ function Legend() {
     },
 
     {
-      label: "Weight",
+      label: "Weighted Node",
       className: "node-weight"
     },
 

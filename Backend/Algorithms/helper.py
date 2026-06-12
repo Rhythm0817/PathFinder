@@ -63,6 +63,9 @@ def reconstruct_path(grid, end):
 
     current_node = grid[row][col]
 
+    if current_node["previousNode"] is None and not current_node["isStart"]:
+        return path
+
     while current_node:
 
         path.insert(
@@ -83,6 +86,23 @@ def reconstruct_path(grid, end):
         current_node = grid[prev_row][prev_col]
 
     return path
+
+
+def calculate_path_cost(grid, path):
+
+    if not path:
+        return 0
+
+    total_cost = 0
+
+    for index, (row, col) in enumerate(path):
+
+        if index == 0:
+            continue
+
+        total_cost += grid[row][col].get("weight", 1)
+
+    return total_cost
 
 
 def manhattan_distance(node, end_node):

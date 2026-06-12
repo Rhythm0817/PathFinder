@@ -1,15 +1,9 @@
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import Grid from "../components/Grid/Grid";
 import ControlPanel from "../components/Controls/ControlPanel";
 import Legend from "../components/Legend/Legend";
 import Metrics from "../components/Metrics/Metrics";
-
-import {
-  START_NODE_ROW,
-  START_NODE_COL,
-  END_NODE_ROW,
-  END_NODE_COL
-} from "../utils/gridUtils";
+import PerformanceAnalyzer from "../components/PerformanceAnalyzer/PerformanceAnalyzer";
 
 import "./Home.css";
 
@@ -31,15 +25,22 @@ function Home({
 
   setMode,
 
+  weightValue,
+
+  setWeightValue,
+
   clearPath,
 
   resetGrid,
 
-  metrics
+  metrics,
+
+  setMetrics
 
 }) {
 
   const gridRef = useRef(null);
+  const [showComparison, setShowComparison] = useState(false);
 
   async function handleVisualize() {
 
@@ -76,6 +77,12 @@ function Home({
 
         />
 
+        <PerformanceAnalyzer
+          grid={grid}
+          showComparison={showComparison}
+          setShowComparison={setShowComparison}
+        />
+
       </aside>
 
       <main className="main-content">
@@ -98,6 +105,14 @@ function Home({
 
           setMode={setMode}
 
+          weightValue={
+            weightValue
+          }
+
+          setWeightValue={
+            setWeightValue
+          }
+
           visualizeAlgorithm={
             handleVisualize
           }
@@ -118,8 +133,18 @@ function Home({
 
           mode={mode}
 
+          weightValue={
+            weightValue
+          }
+
           selectedAlgorithm={
             selectedAlgorithm
+          }
+
+          speed={speed}
+
+          setMetrics={
+            setMetrics
           }
 
         />

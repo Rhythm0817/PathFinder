@@ -1,5 +1,5 @@
-// maze utilities placeholder
-
 export function generateMaze(rows, cols) {
-  return []
+  return Array.from({ length: rows }, () =>
+    Array.from({ length: cols }, () => false)
+  )
 }

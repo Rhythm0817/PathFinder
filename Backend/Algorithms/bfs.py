@@ -4,7 +4,8 @@ from Algorithms.helper import (
     get_neighbors,
     reconstruct_path,
     reset_grid_state,
-    get_node
+    get_node,
+    calculate_path_cost
 )
 
 
@@ -60,5 +61,9 @@ def bfs(grid, start, end):
 
     return {
         "visitedNodes": visited_nodes,
-        "shortestPath": shortest_path
+        "shortestPath": shortest_path,
+        "totalCost": calculate_path_cost(
+            grid,
+            shortest_path
+        )
     }
