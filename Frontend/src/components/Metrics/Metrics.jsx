@@ -8,7 +8,11 @@ function Metrics({
 
   pathLength,
 
-  totalCost
+  totalCost,
+
+  isTSP = false,
+
+  waypointCount = 0
 
 }) {
 
@@ -28,8 +32,22 @@ function Metrics({
 
         {" "}
         {algorithm}
+        {isTSP && ` (TSP)`}
 
       </p>
+
+      {isTSP && (
+        <p>
+
+          <strong>
+            Waypoints:
+          </strong>
+
+          {" "}
+          {waypointCount}
+
+        </p>
+      )}
 
       <p>
 

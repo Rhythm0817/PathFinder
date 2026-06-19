@@ -1,58 +1,67 @@
-.performance-analyzer {
-  margin: 16px;
-  font-family: inherit;
+.performance-analyzer-wrapper {
+  margin-top: 32px;
+  margin-bottom: 32px;
 }
 
-.analyze-btn {
-  padding: 10px 16px;
+.analyze-btn-card {
+  width: 100%;
+  padding: 14px 20px;
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   color: white;
   border: none;
-  border-radius: 8px;
-  font-size: 14px;
+  border-radius: 10px;
+  font-size: 15px;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.3s ease;
-  box-shadow: 0 4px 6px rgba(102, 126, 234, 0.4);
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
 }
 
-.analyze-btn:hover:not(:disabled) {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 12px rgba(102, 126, 234, 0.6);
+.analyze-btn-card:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(102, 126, 234, 0.6);
 }
 
-.analyze-btn:disabled {
+.analyze-btn-card:disabled {
   opacity: 0.6;
   cursor: not-allowed;
 }
 
-.comparison-panel {
-  margin-top: 16px;
-  padding: 20px;
+.btn-icon {
+  font-size: 18px;
+}
+
+.performance-card {
+  margin-top: 20px;
+  padding: 28px;
   background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
-  border-radius: 12px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07), 0 1px 3px rgba(0, 0, 0, 0.06);
+  border-radius: 14px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1), 0 2px 4px rgba(0, 0, 0, 0.06);
   border: 1px solid #e2e8f0;
 }
 
-.comparison-header {
+.card-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 20px;
+  margin-bottom: 24px;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 16px;
 }
 
-.comparison-header h3 {
+.card-header h3 {
   margin: 0;
-  font-size: 18px;
-  font-weight: 600;
-  color: #1e293b;
+  font-size: 22px;
+  font-weight: 700;
+  color: #0f172a;
 }
 
 .run-analysis-btn {
-  padding: 10px 16px;
+  padding: 10px 20px;
   background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
   color: white;
   border: none;
@@ -80,132 +89,206 @@
   color: #991b1b;
   border-radius: 8px;
   border-left: 4px solid #dc2626;
-  margin-bottom: 16px;
+  margin-bottom: 20px;
   font-size: 14px;
 }
 
-.results-container {
-  margin-top: 16px;
+.performance-results {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
 }
 
-.results-table {
+.charts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 20px;
+}
+
+.chart-item {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.chart-item h4 {
+  margin: 0 0 16px 0;
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: #64748b;
+  letter-spacing: 0.5px;
+}
+
+.chart-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.bar-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.bar {
+  border-radius: 4px;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.bar:hover {
+  filter: brightness(1.1);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.bar-label {
+  min-width: 70px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.bar-value {
+  min-width: 60px;
+  text-align: right;
+  font-size: 12px;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.results-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.summary-table {
+  overflow-x: auto;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.summary-table table {
   width: 100%;
   border-collapse: collapse;
-  margin-bottom: 20px;
-  background: white;
-  border-radius: 8px;
-  overflow: hidden;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
 }
 
-.results-table thead {
+.summary-table thead {
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   color: white;
 }
 
-.results-table th {
+.summary-table th {
   padding: 14px 12px;
   text-align: left;
   font-weight: 600;
-  font-size: 13px;
+  font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }
 
-.results-table td {
+.summary-table td {
   padding: 12px;
   border-bottom: 1px solid #e2e8f0;
-  font-size: 14px;
+  font-size: 13px;
   color: #334155;
 }
 
-.results-table tbody tr:hover {
+.summary-table tbody tr:hover {
   background-color: #f8fafc;
 }
 
-.results-table tbody tr:last-child td {
+.summary-table tbody tr:last-child td {
   border-bottom: none;
 }
 
-.results-table tbody tr.error-row {
+.summary-table tbody tr.error-row {
   background-color: #fee2e2;
   color: #991b1b;
 }
 
-.algo-indicator {
+.algo-dot {
   display: inline-block;
-  width: 12px;
-  height: 12px;
-  border-radius: 3px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
   margin-right: 8px;
   vertical-align: middle;
 }
 
-.comparison-insights {
+.insights-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 14px;
 }
 
-.insight-card {
-  padding: 16px;
+.insight {
   background: white;
-  border-radius: 8px;
+  padding: 16px;
+  border-radius: 10px;
   border-left: 4px solid #667eea;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  text-align: center;
 }
 
-.insight-card h4 {
+.insight-label {
   margin: 0 0 8px 0;
-  font-size: 12px;
-  font-weight: 600;
+  font-size: 11px;
+  font-weight: 700;
   text-transform: uppercase;
   color: #64748b;
   letter-spacing: 0.5px;
 }
 
-.insight-card p {
+.insight-value {
   margin: 0;
-  font-size: 16px;
-  font-weight: 600;
-  color: #1e293b;
+  font-size: 18px;
+  font-weight: 700;
+  color: #0f172a;
 }
 
 .no-results {
-  padding: 24px;
+  padding: 40px 20px;
   text-align: center;
   color: #64748b;
   background: white;
-  border-radius: 8px;
-  border: 1px dashed #cbd5e1;
+  border-radius: 12px;
+  border: 2px dashed #cbd5e1;
 }
 
 .no-results p {
   margin: 0;
-  font-size: 14px;
+  font-size: 15px;
 }
 
 @media (max-width: 768px) {
-  .results-table {
-    font-size: 12px;
-  }
-
-  .results-table th,
-  .results-table td {
-    padding: 8px 6px;
-  }
-
-  .comparison-header {
+  .card-header {
     flex-direction: column;
     align-items: stretch;
   }
 
-  .analyze-btn,
   .run-analysis-btn {
     width: 100%;
   }
 
-  .comparison-insights {
+  .charts-grid {
     grid-template-columns: 1fr;
+  }
+
+  .insights-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .summary-table {
+    font-size: 12px;
+  }
+
+  .summary-table th,
+  .summary-table td {
+    padding: 8px 6px;
   }
 }

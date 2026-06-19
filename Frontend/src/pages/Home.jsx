@@ -4,6 +4,7 @@ import ControlPanel from "../components/Controls/ControlPanel";
 import Legend from "../components/Legend/Legend";
 import Metrics from "../components/Metrics/Metrics";
 import PerformanceAnalyzer from "../components/PerformanceAnalyzer/PerformanceAnalyzer";
+import MazeGenerator from "../components/MazeGenerator/MazeGenerator";
 
 import "./Home.css";
 
@@ -58,30 +59,15 @@ function Home({
         <Legend />
 
         <Metrics
-
-          algorithm={
-            selectedAlgorithm
-          }
-
-          visitedNodes={
-            metrics.visitedNodes
-          }
-
-          pathLength={
-            metrics.pathLength
-          }
-
-          totalCost={
-            metrics.totalCost
-          }
-
+          algorithm={selectedAlgorithm}
+          visitedNodes={metrics.visitedNodes}
+          pathLength={metrics.pathLength}
+          totalCost={metrics.totalCost}
+          isTSP={metrics.isTSP}
+          waypointCount={metrics.waypointCount}
         />
 
-        <PerformanceAnalyzer
-          grid={grid}
-          showComparison={showComparison}
-          setShowComparison={setShowComparison}
-        />
+        <MazeGenerator grid={grid} setGrid={setGrid} />
 
       </aside>
 
@@ -147,6 +133,12 @@ function Home({
             setMetrics
           }
 
+        />
+
+        <PerformanceAnalyzer
+          grid={grid}
+          showComparison={showComparison}
+          setShowComparison={setShowComparison}
         />
 
       </main>

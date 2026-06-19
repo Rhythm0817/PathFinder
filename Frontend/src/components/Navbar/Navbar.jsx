@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import ThemeToggle from "../ThemeToggle/ThemeToggle";
 
 import "./Navbar.css";
 
@@ -29,6 +30,8 @@ function Navbar() {
         >
           About
         </Link>
+
+        <ThemeToggle />
 
       </div>
 

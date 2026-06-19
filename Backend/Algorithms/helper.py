@@ -1,42 +1,37 @@
-def get_neighbors(node, grid):
-
+def get_neighbors(node, grid, allow_diagonals=False):
+    """Get valid neighboring nodes, optionally including diagonals."""
     neighbors = []
-
     row = node["row"]
     col = node["col"]
 
     rows = len(grid)
-    cols = len(grid[0])
+    cols = len(grid[0]) if rows > 0 else 0
 
-    # UP
-    if row > 0:
-        neighbors.append(
-            grid[row - 1][col]
-        )
-
-    # DOWN
-    if row < rows - 1:
-        neighbors.append(
-            grid[row + 1][col]
-        )
-
-    # LEFT
-    if col > 0:
-        neighbors.append(
-            grid[row][col - 1]
-        )
-
-    # RIGHT
-    if col < cols - 1:
-        neighbors.append(
-            grid[row][col + 1]
-        )
-
-    return [
-        neighbor
-        for neighbor in neighbors
-        if not neighbor["isWall"]
+    # Cardinal directions (UP, DOWN, LEFT, RIGHT)
+    directions = [
+        (-1, 0),  # UP
+        (1, 0),   # DOWN
+        (0, -1),  # LEFT
+        (0, 1),   # RIGHT
     ]
+
+    # Add diagonal directions if allowed
+    if allow_diagonals:
+        directions.extend([
+            (-1, -1),  # UP-LEFT
+            (-1, 1),   # UP-RIGHT
+            (1, -1),   # DOWN-LEFT
+            (1, 1),    # DOWN-RIGHT
+        ])
+
+    for dr, dc in directions:
+        new_row, new_col = row + dr, col + dc
+        if 0 <= new_row < rows and 0 <= new_col < cols:
+            neighbor = grid[new_row][new_col]
+            if not neighbor["isWall"]:
+                neighbors.append(neighbor)
+
+    return neighbors
 
 
 def reset_grid_state(grid):

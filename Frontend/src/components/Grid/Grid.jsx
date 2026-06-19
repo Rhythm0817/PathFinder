@@ -1,4 +1,4 @@
-import { useState, useEffect, useImperativeHandle, forwardRef } from "react";
+import { useState, useEffect, useImperativeHandle, forwardRef, useRef, useCallback } from "react";
 import Node from "./Node";
 import "./Grid.css";
 
@@ -8,7 +8,8 @@ import {
   toggleWeight,
   moveSpecialNode,
   getStartNode,
-  getEndNode
+  getEndNode,
+  serializeGrid
 } from "../../utils/gridUtils";
 
 import {
@@ -44,6 +45,53 @@ const Grid = forwardRef(function Grid({
 
   const [mousePressed, setMousePressed] =
     useState(false);
+  const canvasRef = useRef(null);
+
+  const drawConnections = useCallback(() => {
+    const canvas = canvasRef.current;
+    if (!canvas || grid.length === 0) return;
+
+    const ctx = canvas.getContext('2d');
+    const nodeSize = 25;
+    const nodeGap = 1;
+    const cellSize = nodeSize + nodeGap;
+
+    // Clear canvas
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    // Draw edges
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.3)';
+    ctx.lineWidth = 1;
+
+    for (let row = 0; row < grid.length; row++) {
+      for (let col = 0; col < grid[row].length; col++) {
+        const node = grid[row][col];
+
+        // Skip walls
+        if (node.isWall) continue;
+
+        const x = col * cellSize + nodeSize / 2;
+        const y = row * cellSize + nodeSize / 2;
+
+        // Draw edges to neighbors
+        // Right
+        if (col < grid[row].length - 1 && !grid[row][col + 1].isWall) {
+          ctx.beginPath();
+          ctx.moveTo(x, y);
+          ctx.lineTo(x + cellSize, y);
+          ctx.stroke();
+        }
+
+        // Down
+        if (row < grid.length - 1 && !grid[row + 1][col].isWall) {
+          ctx.beginPath();
+          ctx.moveTo(x, y);
+          ctx.lineTo(x, y + cellSize);
+          ctx.stroke();
+        }
+      }
+    }
+  }, [grid]);
 
   useEffect(() => {
 
@@ -51,7 +99,10 @@ const Grid = forwardRef(function Grid({
       setGrid(createGrid());
     }
 
-  }, [grid.length, setGrid]);
+    // Draw graph connections
+    drawConnections();
+
+  }, [grid.length, setGrid, grid, drawConnections]);
 
   useImperativeHandle(ref, () => ({
     visualize: async () => {
@@ -148,7 +199,6 @@ const Grid = forwardRef(function Grid({
     setMousePressed(false);
   }
 
-
   async function visualizeAlgorithm(start, end) {
 
     clearTraversal();
@@ -156,11 +206,14 @@ const Grid = forwardRef(function Grid({
     let result;
 
     try {
+      // Serialize grid for API transmission
+      const serializedGrid = serializeGrid(grid);
+
       // BFS
       if (selectedAlgorithm === "bfs") {
 
         result = await runBFS(
-          grid,
+          serializedGrid,
           start,
           end
         );
@@ -170,7 +223,7 @@ const Grid = forwardRef(function Grid({
       else if (selectedAlgorithm === "dfs") {
 
         result = await runDFS(
-          grid,
+          serializedGrid,
           start,
           end
         );
@@ -182,7 +235,7 @@ const Grid = forwardRef(function Grid({
       ) {
 
         result = await runDijkstra(
-          grid,
+          serializedGrid,
           start,
           end
         );
@@ -194,7 +247,7 @@ const Grid = forwardRef(function Grid({
       ) {
 
         result = await runAStar(
-          grid,
+          serializedGrid,
           start,
           end
         );
@@ -204,7 +257,9 @@ const Grid = forwardRef(function Grid({
         setMetrics({
           visitedNodes: result.visitedNodes?.length ?? 0,
           pathLength: result.shortestPath?.length ?? 0,
-          totalCost: result.totalCost ?? result.shortestPath?.length ?? 0
+          totalCost: result.totalCost ?? result.shortestPath?.length ?? 0,
+          isTSP: result.isTSP ?? false,
+          waypointCount: result.waypoint_count ?? 0
         });
 
         animateTraversal(
@@ -226,6 +281,13 @@ const Grid = forwardRef(function Grid({
   return (
 
     <div className="grid-container">
+
+      <canvas
+        ref={canvasRef}
+        className="grid-canvas"
+        width={40 * 26}
+        height={20 * 26}
+      />
 
       {
         grid.map((row, rowIndex) => (

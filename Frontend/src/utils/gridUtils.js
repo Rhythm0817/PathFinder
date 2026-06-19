@@ -260,3 +260,27 @@ export function getEndNode(grid) {
   return null;
 }
 
+/**
+ * Convert grid to JSON-serializable format for API transmission
+ * Handles non-serializable values like Infinity and null
+ */
+export function serializeGrid(grid) {
+  return grid.map(row =>
+    row.map(node => ({
+      row: node.row,
+      col: node.col,
+      isStart: node.isStart,
+      isEnd: node.isEnd,
+      isWall: node.isWall,
+      isVisited: node.isVisited,
+      isPath: node.isPath,
+      weight: node.weight || 1,
+      distance: node.distance === Infinity ? 999999 : node.distance || 0,
+      previousNode: node.previousNode,
+      g: node.g === Infinity ? 999999 : node.g || 0,
+      h: node.h || 0,
+      f: node.f === Infinity ? 999999 : node.f || 0
+    }))
+  );
+}
+

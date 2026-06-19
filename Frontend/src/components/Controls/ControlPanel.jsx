@@ -1,6 +1,5 @@
 import "./Controls.css";
-import SpeedSelector
-from "./SpeedSelector";
+import SpeedSelector from "./SpeedSelector";
 
 function ControlPanel({
 

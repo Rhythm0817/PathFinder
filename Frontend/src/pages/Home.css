@@ -11,9 +11,21 @@
 
   padding: 16px;
 
-  border-right: 1px solid #ddd;
+  border-right: 1px solid var(--border-color, #ddd);
 
+  background: var(--sidebar-bg, #f8fafc);
+
+  overflow-y: auto;
+}
+
+[data-theme="light"] .sidebar {
   background: #f8fafc;
+  border-right-color: #e5e7eb;
+}
+
+[data-theme="dark"] .sidebar {
+  background: #1f2937;
+  border-right-color: #374151;
 }
 
 .main-content {

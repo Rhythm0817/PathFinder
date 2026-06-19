@@ -61,7 +61,7 @@
 
 .node-weight {
 
-  background-color: #a855f7;
+  background-color: var(--weight-bg, #a855f7);
 
   color: white;
 

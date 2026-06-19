@@ -49,7 +49,7 @@ function Node({
     !isEnd &&
     !isWall
       ? {
-          backgroundColor: `hsl(${270 - Math.min(weight, 25) * 3}, 72%, ${Math.max(32, 64 - weight)}%)`
+          "--weight-bg": `hsl(${270 - Math.min(weight, 25) * 3}, 72%, ${Math.max(32, 64 - weight)}%)`
         }
       : undefined;
 
